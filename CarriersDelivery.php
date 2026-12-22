@@ -607,4 +607,15 @@ class CarriersDelivery extends AbstractDeliveryModule
 
         return $result;
     }
+
+    /**
+     * Also read by the core when it taxes a postage without naming a rule: order edition, quotes.
+     * As at checkout, the rule of the module applies, and no rule leaves the postage untaxed.
+     */
+    public function getPostageTaxRuleId(): ?int
+    {
+        $taxRuleId = (int) self::getConfigValue(self::CONFIG_TAX_RULE_ID, self::DEFAULT_TAX_RULE_ID);
+
+        return $taxRuleId > 0 ? $taxRuleId : null;
+    }
 }

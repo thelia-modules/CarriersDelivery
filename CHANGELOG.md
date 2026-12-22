@@ -1,3 +1,7 @@
+# 1.0.3
+
+- Editing an order or building a quote now taxes the postage as the checkout does: with the tax rule of the module, or not at all with "No taxes". Both used the default delivery tax rule.
+
 # 1.0.1
 
 - Fix the back-office pages answering 500: controllers and forms are now registered as services
